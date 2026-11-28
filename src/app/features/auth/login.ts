@@ -7,6 +7,7 @@ import { Icon } from "../../shared/icon";
   selector: "app-login",
   imports: [ReactiveFormsModule, Icon],
   templateUrl: "./login.html",
+  styleUrl: "./login.scss",
 })
 export class Login {
   readonly auth = inject(Auth);
