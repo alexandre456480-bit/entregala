@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" fill="none">
+  <title>EntregaLá — caminhão de entregas em perspectiva isométrica</title>
+  <defs>
+    <linearGradient id="platform" x1="109" y1="269" x2="516" y2="469" gradientUnits="userSpaceOnUse"><stop stop-color="#4C9B84" stop-opacity=".24"/><stop offset="1" stop-color="#102D31" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="roof" x1="150" y1="90" x2="370" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#FAFFEB"/><stop offset=".55" stop-color="#D8F4D9"/><stop offset="1" stop-color="#A4D5B6"/></linearGradient>
+    <linearGradient id="cargo" x1="108" y1="145" x2="285" y2="365" gradientUnits="userSpaceOnUse"><stop stop-color="#E3F6DC"/><stop offset=".48" stop-color="#A5D9BB"/><stop offset="1" stop-color="#4D9B80"/></linearGradient>
+    <linearGradient id="cargoEnd" x1="325" y1="252" x2="460" y2="347" gradientUnits="userSpaceOnUse"><stop stop-color="#8BC5A6"/><stop offset="1" stop-color="#337565"/></linearGradient>
+    <linearGradient id="mint" x1="319" y1="264" x2="457" y2="417" gradientUnits="userSpaceOnUse"><stop stop-color="#5CC9A5"/><stop offset=".5" stop-color="#248E79"/><stop offset="1" stop-color="#115851"/></linearGradient>
+    <linearGradient id="front" x1="434" y1="330" x2="562" y2="394" gradientUnits="userSpaceOnUse"><stop stop-color="#8CDBB4"/><stop offset=".42" stop-color="#4FAD91"/><stop offset="1" stop-color="#1B6B61"/></linearGradient>
+    <linearGradient id="glass" x1="381" y1="254" x2="517" y2="344" gradientUnits="userSpaceOnUse"><stop stop-color="#B5E5D7"/><stop offset=".22" stop-color="#568F8F"/><stop offset=".57" stop-color="#234B58"/><stop offset="1" stop-color="#0C2934"/></linearGradient>
+    <linearGradient id="rubber" x1="-25" y1="-30" x2="23" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#45605D"/><stop offset=".42" stop-color="#20383B"/><stop offset="1" stop-color="#0C2128"/></linearGradient>
+    <linearGradient id="rim" x1="-13" y1="-21" x2="13" y2="19" gradientUnits="userSpaceOnUse"><stop stop-color="#E3F7DF"/><stop offset=".45" stop-color="#95BDAE"/><stop offset="1" stop-color="#47766F"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#FFE3A1"/><stop offset=".53" stop-color="#F8B16F"/><stop offset="1" stop-color="#D97643"/></linearGradient>
+    <linearGradient id="boxSide" x1="0" y1="0" x2="0" y2="100%"><stop stop-color="#F2B67E"/><stop offset="1" stop-color="#BD754C"/></linearGradient>
+    <linearGradient id="pin" x1="499" y1="69" x2="566" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF1B2"/><stop offset=".48" stop-color="#F8B76F"/><stop offset="1" stop-color="#DC784E"/></linearGradient>
+    <radialGradient id="groundShadow"><stop stop-color="#071E22" stop-opacity=".64"/><stop offset="1" stop-color="#071E22" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#C0F8BE" stop-opacity=".22"/><stop offset="1" stop-color="#C0F8BE" stop-opacity="0"/></radialGradient>
+    <g id="wheel">
+      <ellipse cx="7" cy="-4" rx="24" ry="33" transform="rotate(-25 7 -4)" fill="#102B30"/>
+      <ellipse rx="24" ry="33" transform="rotate(-25)" fill="url(#rubber)" stroke="#162D31" stroke-width="2"/>
+      <ellipse rx="16" ry="23" transform="rotate(-25)" fill="#0D282D"/>
+      <ellipse rx="12.5" ry="19" transform="rotate(-25)" fill="url(#rim)" stroke="#B4D4C6" stroke-width="1"/>
+      <ellipse rx="6" ry="9" transform="rotate(-25)" fill="#315E5A"/>
+      <ellipse cx="-2" cy="-3" rx="2.7" ry="4" fill="#DAF0D6"/>
+      <path d="M-18 -17Q-9 -26 0 -24M-13 23Q-3 30 8 27" stroke="#71877F" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="parcel">
+      <path d="M0 15 31 0 62 15 31 31Z" fill="#FFE0A6"/>
+      <path d="M0 15 31 31V65L0 49Z" fill="url(#boxSide)"/>
+      <path d="M31 31 62 15V49L31 65Z" fill="#CB8759"/>
+      <path d="m12 9 31 15 9-4L21 5Z" fill="#F9C788"/>
+      <path d="m43 24 9-4v18l-9 4Z" fill="#AD6747"/>
+      <path d="m7 34 12 6m-12 0 8 4" stroke="#FDE1B1" stroke-width="2" stroke-linecap="round"/>
+      <path d="m0 15 31 16 31-16" stroke="#FFEAC3" stroke-opacity=".65"/>
+    </g>
+  </defs>
+  <!-- A restrained logistics stage, independent of the surrounding login background. -->
+  <ellipse cx="331" cy="242" rx="270" ry="216" fill="url(#halo)"/>
+  <path d="M36 327 281 207Q291 202 302 207L595 347Q607 354 593 361L354 481Q344 486 333 480L36 338Q25 332 36 327Z" fill="url(#platform)" stroke="#A8E2C1" stroke-opacity=".19"/>
+  <path d="M36 338 333 480Q344 486 354 481L593 361" stroke="#0F3336" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 337 143 298 240 345 338 298 451 352 548 305" stroke="#ACDBBB" stroke-opacity=".26" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 337 143 298 240 345 338 298 451 352 548 305" stroke="#E0F3CD" stroke-opacity=".5" stroke-width="1.8" stroke-dasharray="6 8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M88 363 157 396 217 366 326 419 413 378 506 423" stroke="#F5B777" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 9" opacity=".83"/>
+  <circle cx="88" cy="363" r="6" fill="#F8BE7B" stroke="#FFE5B0" stroke-width="2"/>
+  <circle cx="506" cy="423" r="6" fill="#F8BE7B" stroke="#FFE5B0" stroke-width="2"/>
+  <ellipse cx="335" cy="363" rx="253" ry="91" transform="rotate(13 335 363)" fill="url(#groundShadow)"/>
+  <!-- Floating route endpoint. -->
+  <ellipse cx="522" cy="201" rx="29" ry="10" fill="#0D3035" opacity=".4"/>
+  <ellipse cx="522" cy="201" rx="39" ry="15" stroke="#C7F0BF" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <path d="M529 72C552 59 580 77 580 103c0 29-34 69-55 83l-11-5c22-23 52-59 52-82 0-18-15-30-37-27Z" fill="#B96340"/>
+  <path d="M520 68c-24-1-44 19-44 43 0 29 24 58 38 70 3 3 7 3 10 0 14-13 46-45 46-74 0-23-22-40-50-39Z" fill="url(#pin)" stroke="#FFE0A0" stroke-width="1.5"/>
+  <circle cx="523" cy="108" r="18" fill="#1A5A52" stroke="#FFE6B0" stroke-width="3"/>
+  <path d="m515 108 6 6 11-13" stroke="#E6F6D7" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 96c5-12 15-18 28-20" stroke="#FFF5CE" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Far wheels and chassis; visible near wheels are added above the body. -->
+  <use href="#wheel" transform="translate(278 237) scale(.86)"/>
+  <use href="#wheel" transform="translate(531 344) scale(.89)"/>
+  <path d="m106 254 225 106 116 54 134-67v-14l-136-52-127-61-212 20Z" fill="#153D3E"/>
+  <path d="m106 254 225 106 116 54v-16L107 238Z" fill="#0D3134"/>
+  <!-- Box body: softly chamfered surfaces, consistent three-quarter projection. -->
+  <path d="M100 150 228 85Q234 82 241 85L456 185Q463 189 456 196L328 260Z" fill="url(#roof)" stroke="#E9F9E1" stroke-width="1.4"/>
+  <path d="M100 150 328 260V365L106 260Q100 257 100 250Z" fill="url(#cargo)"/>
+  <path d="M328 260 456 196V301L328 365Z" fill="url(#cargoEnd)"/>
+  <path d="M107 156 322 258V351L107 250Z" stroke="#F3FFE8" stroke-opacity=".37" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M105 246 328 351V365L106 260Q100 257 100 250Z" fill="#2B8876" opacity=".7"/>
+  <path d="M328 351 456 286V301L328 365Z" fill="#276D5E"/>
+  <path d="m120 151 113-57 203 95-113 57Z" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.6"/>
+  <path d="m125 151 109-54 60 29" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="m347 259 94-47v72l-94 47Z" stroke="#D2E9D1" stroke-opacity=".27"/>
+  <path d="m391 237 0 71" stroke="#154F49" stroke-opacity=".23" stroke-width="1.5"/>
+  <!-- Custom livery, printed on the side rather than floating over the illustration. -->
+  <g transform="matrix(1 .47 0 1 117 165)">
+    <path d="M0 57H202V72H0Z" fill="#1C6B61" opacity=".88"/>
+    <path d="M0 57h22l18 15H0Z" fill="#F4B675"/>
+    <rect x="7" y="12" width="24" height="24" rx="5" fill="#155D54"/>
+    <path d="m12 22 7-4 7 4-7 4Zm0 2 6 4v6l-6-4Zm8 4 6-4v6l-6 4Z" fill="#C7EDD0"/>
+    <text x="38" y="30" fill="#134F48" font-size="22" font-family="Arial, sans-serif" font-weight="700" letter-spacing="-1">Entrega<tspan fill="#167F69">Lá</tspan></text>
+    <path d="M39 40h55m5 0h24" stroke="#388572" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M159 16h22l-9-8m9 8-9 8" stroke="#247F70" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M155 28h20" stroke="#247F70" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Cab roof and glazed cabin. -->
+  <path d="M325 260 453 196 518 226 391 290Z" fill="url(#roof)" stroke="#D5F3D7" stroke-width="1.5"/>
+  <path d="M325 260 391 290 435 350 435 407 325 355Z" fill="url(#mint)"/>
+  <path d="M391 290 518 226 563 285 435 350Z" fill="#225B59"/>
+  <path d="M335 269 385 293 412 334 335 298Z" fill="url(#glass)" stroke="#C9E9D6" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M397 294 515 235 551 283 432 342Z" fill="url(#glass)" stroke="#A1CDBE" stroke-width="2"/>
+  <path d="m454 266 35 52" stroke="#11343B" stroke-opacity=".8" stroke-width="3.3"/>
+  <path d="m406 294 62-31-29 43-20 10Z" fill="#F4FFF1" opacity=".14"/>
+  <path d="m494 251 17-9 29 39-18 9Z" fill="#E8FFE3" opacity=".15"/>
+  <path d="m343 277 37 18 16 24-13-6Z" fill="#E4F9E1" opacity=".24"/>
+  <path d="m433 343 120-60" stroke="#173D43" stroke-width="3" stroke-linecap="round"/>
+  <path d="m447 331 20-12m36-18 21-11" stroke="#1B343D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Rounded front fascia and modern lighting. -->
+  <path d="M435 350 563 285 578 303 578 348Q578 354 572 357L448 419 435 407Z" fill="url(#front)" stroke="#8FD1AE" stroke-opacity=".45"/>
+  <path d="m435 350 128-65 15 18-130 65Z" fill="#9DDAB8" opacity=".78"/>
+  <path d="M448 368 578 303V348Q578 354 572 357L448 419Z" fill="url(#front)"/>
+  <path d="m448 398 130-65v15q0 6-6 9l-124 62Z" fill="#1C5050"/>
+  <path d="m435 388 13 10v21l-13-12Z" fill="#153E43"/>
+  <path d="m473 379 79-40v15l-79 40Z" fill="#15383D" stroke="#1F6560" stroke-width="1.5"/>
+  <path d="m480 381 64-32m-64 36 64-32" stroke="#5D9585" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="m454 374 16-8v12l-16 8Z M554 324l17-9v12l-17 9Z" fill="#F3FFE5" stroke="#D8F7D5" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m455 388 11-6m89-45 12-6" stroke="#F7B46E" stroke-width="3" stroke-linecap="round"/>
+  <path d="m499 397 23-12v6l-23 12Z" fill="#E7F2D8"/>
+  <!-- Door panel, side mirror, and wheel arches. -->
+  <path d="M333 302 413 341V368L401 362Q387 352 377 361L333 340Z" stroke="#0E5D56" stroke-opacity=".65" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="m344 320 16 8" stroke="#D2EDC9" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="m409 326 15 0 5 13" stroke="#193E43" stroke-width="3" stroke-linecap="round"/>
+  <path d="m424 318 8 3 4 11-9 4-9-5-1-8Z" fill="#1A4349" stroke="#7CB8A5" stroke-width="1.2"/>
+  <path d="m328 342 44 21-7 16-37-18Z" fill="#2F776A"/>
+  <ellipse cx="163" cy="290" rx="29" ry="39" transform="rotate(-25 163 290)" fill="#1A5D55"/>
+  <ellipse cx="397" cy="399" rx="30" ry="39" transform="rotate(-25 397 399)" fill="#124D49"/>
+  <use href="#wheel" transform="translate(160 294)"/>
+  <use href="#wheel" transform="translate(394 403)"/>
+  <path d="m203 308 126 59 36 17v8l-162-76Z" fill="#153C3E"/>
+  <path d="m216 317 93 44" stroke="#80C4A6" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+  <!-- Foreground parcels and subtle speed accents. -->
+  <use href="#parcel" transform="translate(48 330) scale(1.05)"/>
+  <use href="#parcel" transform="translate(109 373) scale(.78)"/>
+  <use href="#parcel" transform="translate(65 299) scale(.72)"/>
+  <path d="M53 220 88 236M42 233l37 17M55 252l26 12" stroke="#C6EBC8" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M184 71v16m-8-8h16M592 213v14m-7-7h14" stroke="#DAF6D5" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="145" cy="96" r="3.5" fill="#E2F5C9" opacity=".7"/>
+  <circle cx="600" cy="174" r="3" fill="#F9C17B"/>
+</svg>

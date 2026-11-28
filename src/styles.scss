@@ -2367,3 +2367,36 @@ hr {
     scroll-behavior: auto !important;
   }
 }
+
+/* Login hero: keep the 3D illustration isolated from dashboard assets. */
+.login-story .logistics-art.login-truck-art {
+  width: 112%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 640 / 500;
+  margin: -5px 0 -12px -12px;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .login-story .story-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 39%);
+    align-items: center;
+    gap: 6px;
+  }
+  .login-story .story-content h1 {
+    font-size: clamp(22px, 6vw, 29px);
+    max-width: none;
+    overflow-wrap: break-word;
+  }
+  .login-story .logistics-art.login-truck-art {
+    position: static;
+    width: 112%;
+    max-width: 205px;
+    max-height: none;
+    margin: 0;
+    opacity: 1;
+    justify-self: center;
+  }
+}
