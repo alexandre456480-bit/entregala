@@ -33,7 +33,7 @@
   <section class="panel review" aria-labelledby="review-heading">
     <div class="ai-header"><span class="ai-symbol review-symbol"><app-icon name="check"/></span><div><h2 id="review-heading">Revisar pedido</h2><p class="muted">2 · Confira antes de confirmar</p></div></div>
     @if(interpreting()){<div class="empty-review" role="status"><span class="spinner large"></span><h3>Organizando o pedido</h3><p>Conferindo os produtos e as unidades do catálogo.</p></div>}
-    @else if(draft(); as d){
+    @else { @if(draft(); as d){
       <div class="review-summary"><strong>{{d.items.length}} itens encontrados</strong><span class="muted">{{incomplete()}} com campos pendentes</span></div>
       @if(stale()){<p class="note" role="alert">A mensagem foi alterada. Reinterprete antes de salvar.</p>}
       @if(!d.items.length){<p class="note">Nenhum item identificado. Confira o texto ou adicione os produtos manualmente.</p>}
@@ -62,7 +62,7 @@
       </div>
     } @else {
       <div class="empty-review"><span class="empty-symbol"><app-icon name="box"/></span><h3>Seu pedido aparece aqui</h3><p>Selecione o cliente, cole a mensagem e interprete. Você poderá revisar e corrigir cada item.</p></div>
-    }
+    } }
   </section>
 </div>
 }
