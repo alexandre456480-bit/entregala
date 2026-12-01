@@ -1,0 +1,89 @@
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">OPERAÇÃO · CONSOLIDAÇÃO DOS PEDIDOS</span>
+    <h1>Mercadorias<span class="greeting-dot">.</span></h1>
+    <p>Confira as quantidades pedidas de cada produto, separadas por pedido e unidade de medida.</p>
+  </div>
+</div>
+
+<section class="panel merchandise-panel" aria-label="Mercadorias do dia" [attr.aria-busy]="busy()">
+  <div class="merch-toolbar">
+    <label class="merch-date">Data da entrega
+      <input type="date" [formControl]="date" (change)="load()" required />
+    </label>
+    <div class="merch-search">
+      <label for="merch-search">Buscar produto</label>
+      <div class="merch-search-field">
+        <app-icon name="search" />
+        <input id="merch-search" type="search" placeholder="Ex.: Pepino" [value]="search()" #query (input)="search.set(query.value)" />
+      </div>
+    </div>
+    <button class="button secondary merch-refresh" type="button" (click)="load()" [disabled]="busy() || !date.value">
+      Atualizar
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}
+      <button class="text-button" type="button" (click)="load()">Tentar novamente</button>
+    </p>
+  } @else if (busy()) {
+    <p class="merch-note" role="status">Carregando mercadorias…</p>
+  } @else if (!date.value) {
+    <p class="merch-note">Selecione uma data de entrega.</p>
+  } @else {
+    <div class="merch-summary">
+      <div class="merch-stat">
+        <span class="merch-stat-icon"><app-icon name="box" /></span>
+        <div><strong>{{ products().length }}</strong><span>Produtos distintos</span></div>
+      </div>
+      <div class="merch-stat">
+        <span class="merch-stat-icon peach"><app-icon name="check" /></span>
+        <div><strong>{{ orderCount() }}</strong><span>Pedidos não cancelados</span></div>
+      </div>
+      <p class="merch-updated">Atualizado às {{ updatedAt() }}<br />Inclui pedidos sem rota.</p>
+    </div>
+
+    @if (!products().length) {
+      <p class="merch-note">Nenhuma mercadoria nos pedidos desta data.</p>
+    } @else if (!filtered().length) {
+      <p class="merch-note">Nenhum produto corresponde à sua busca.</p>
+    } @else {
+      <div class="merch-list-heading">
+        <strong>Produtos em ordem alfabética</strong>
+        <span>{{ filtered().length }} de {{ products().length }}</span>
+      </div>
+      <div class="merch-list">
+        @for (product of filtered(); track product.key) {
+          <details class="merch-product">
+            <summary>
+              <span class="merch-product-icon"><app-icon name="box" /></span>
+              <span class="merch-product-name">
+                <strong>{{ product.name }}</strong>
+                <small>{{ product.orderCount }} {{ product.orderCount === 1 ? 'pedido' : 'pedidos' }} · {{ product.totals.length }} {{ product.totals.length === 1 ? 'unidade de medida' : 'unidades de medida' }}</small>
+              </span>
+              <span class="merch-chevron"><app-icon name="down" /></span>
+            </summary>
+            <div class="merch-detail">
+              <p>Quantidades por pedido · clique em uma quantidade para abrir o pedido</p>
+              <div class="merch-line" tabindex="0" role="group" [attr.aria-label]="'Quantidades e totais de ' + product.name">
+                <div class="merch-entries">
+                  @for (entry of product.entries; track entry.key) {
+                    <a class="merch-entry" [routerLink]="['/admin/pedidos', entry.orderId]" [attr.aria-label]="'Abrir pedido de ' + product.name + ': ' + formatQuantity(entry.quantity, entry.unit)" title="Abrir pedido">{{ formatQuantity(entry.quantity, entry.unit) }}</a>
+                  }
+                </div>
+                <app-icon class="merch-arrow" name="arrow" />
+                <div class="merch-total">
+                  <strong>Total</strong>
+                  @for (total of product.totals; track total.key) {
+                    <span class="merch-total-quantity">{{ formatQuantity(total.quantity, total.unit) }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          </details>
+        }
+      </div>
+    }
+  }
+</section>

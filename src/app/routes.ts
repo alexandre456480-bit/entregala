@@ -16,6 +16,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./layout/admin-shell").then((m) => m.AdminShell),
     children: [
+      {path:'mercadorias',loadComponent:()=>import('./features/operations/merchandise').then(m=>m.Merchandise)},
       {path:'operacao',loadComponent:()=>import('./features/operations/operations-monitor').then(m=>m.OperationsMonitor)},
       {
         path: "mapa",
