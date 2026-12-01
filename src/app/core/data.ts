@@ -1,5 +1,6 @@
 import { Injectable, inject } from "@angular/core";
 import { Auth } from "./auth";
+import type { MerchandiseOrder } from "../../../shared/merchandise";
 import {routeSelect} from '../../../shared/queries';
 import type {
   DeliveryRoute,
@@ -115,6 +116,23 @@ export class Data {
         .order("created_at", { ascending: false })
         .limit(1000),
     ) as Order[];
+  }
+  async merchandiseOrders(date: string): Promise<MerchandiseOrder[]> {
+    // Only the original order fields required by this admin report.
+    // Stable ordering and pagination avoid the Data API's row-limit truncation.
+    const pageSize = 100;
+    const orders: MerchandiseOrder[] = [];
+    for (let offset = 0; ; offset += pageSize) {
+      const page = unwrap(await this.db.from("orders")
+        .select("id,status,order_items(product_id,name,quantity,unit)")
+        .eq("delivery_date", date)
+        .eq("status", "open")
+        .order("created_at", { ascending: true })
+        .order("id")
+        .range(offset, offset + pageSize - 1)) as MerchandiseOrder[];
+      orders.push(...page);
+      if (page.length < pageSize) return orders;
+    }
   }
   async order(id: string) {
     return unwrap(
