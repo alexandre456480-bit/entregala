@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { ZodError } from "zod";
 import { authenticate, requireAdmin, adminClient } from "./auth.js";
 import { config } from "./config.js";
+import { interpretOrder } from "./services/ai-order.js";
 import { ApiError, dbError } from "./errors.js";
 import {mapsController} from './services/geoapify/controller.js';
 import {operationSchema} from './validation/operations.js';
@@ -78,6 +79,10 @@ export default async function handler(req: Request, res: ServerResponse) {
       respond(200,{data});return;
     }
     requireAdmin(profile);
+    if (path === "/api/ai-orders" && req.method === "POST") {
+      respond(200, { data: await interpretOrder(body, client) });
+      return;
+    }
     if (path === "/api/orders" && req.method === "PATCH") {
       const parsed = deleteOrderSchema.parse(body);
       const { data, error } = await client.rpc("delete_order", { target: parsed.id, expected: parsed.expected_updated_at, expected_route: parsed.expected_route_id });

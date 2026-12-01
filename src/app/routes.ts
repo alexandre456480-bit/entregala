@@ -16,6 +16,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./layout/admin-shell").then((m) => m.AdminShell),
     children: [
+      {path: "ia", canDeactivate: [(component: import("./features/ai-orders/ai-orders").AiOrders) => component.canLeave()], loadComponent: () => import("./features/ai-orders/ai-orders").then(m => m.AiOrders)},
       {path:'mercadorias',loadComponent:()=>import('./features/operations/merchandise').then(m=>m.Merchandise)},
       {path:'operacao',loadComponent:()=>import('./features/operations/operations-monitor').then(m=>m.OperationsMonitor)},
       {

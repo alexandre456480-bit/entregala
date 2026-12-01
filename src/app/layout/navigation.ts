@@ -8,6 +8,7 @@ export const groups: NavGroup[] = [
     {path:'/admin/pedidos',label:'Pedidos',icon:'box'},
     {path:'/admin/rotas',label:'Rotas e mapa',icon:'route',matches:['/admin/rotas','/admin/mapa']},
     {path:'/admin/mercadorias',label:'Mercadorias',icon:'box'},
+    {path:'/admin/ia',label:'IA',icon:'sparkles'},
   ]},
   {id:'records',label:'Cadastros',icon:'shop',items:[
     {path:'/admin/estabelecimentos',label:'Estabelecimentos',icon:'shop'},

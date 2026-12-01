@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/entregala/browser",
   "framework": null,
-  "functions": { "api/maps/*.ts": { "maxDuration": 60 } },
+  "functions": { "api/maps/*.ts": { "maxDuration": 60 }, "api/ai-orders.ts": { "maxDuration": 60 } },
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "headers": [
     {
