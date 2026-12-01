@@ -1,0 +1,68 @@
+<div class="page-heading">
+  <div><a class="back-link" routerLink="/admin/pedidos">← Todos os pedidos</a>
+    <h1>Pedidos com IA<span class="greeting-dot">.</span></h1>
+    <p>Transforme a lista do WhatsApp em um pedido pronto para revisão.</p>
+  </div>
+  <a class="button secondary" routerLink="/admin/pedidos/novo"><app-icon name="plus"/> Cadastro manual</a>
+</div>
+@if(busy()){<div class="skeleton list-skeleton" aria-label="Carregando catálogo"></div>}
+@if(error()){<div class="error" role="alert">{{error()}}
+  @if(!loaded() && !busy()){<button class="text-button" (click)="load()">Tentar novamente</button>}
+  @if(uncertainSave()){<div class="actions"><a class="button secondary" [routerLink]="['/admin/pedidos']" [queryParams]="{data:date()}" target="_blank" rel="noopener">Conferir pedidos</a><button class="button secondary" (click)="allowRetry()">Já conferi, liberar tentativa</button></div>}
+</div>}
+@if(loaded()){
+<div class="ai-layout">
+  <section class="panel composer">
+    <div class="ai-header"><span class="ai-symbol"><app-icon name="sparkles"/></span><div><h2>Assistente de pedidos</h2><p class="muted">1 · Cliente e mensagem</p></div></div>
+    <label>Buscar estabelecimento<input type="search" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Nome do estabelecimento" [disabled]="interpreting() || saving()"/></label>
+    <div class="ai-client">
+      <label>Estabelecimento *<select [ngModel]="establishment()" (ngModelChange)="setEstablishment($event)" [disabled]="interpreting() || saving() || uncertainSave() || saved()">
+        <option value="">Selecione o cliente</option>
+        @for(e of filtered();track e.id){<option [value]="e.id">{{e.name}}</option>}
+      </select></label>
+      <label>Data da entrega *<input type="date" [ngModel]="date()" (ngModelChange)="setDate($event)" [disabled]="saving() || uncertainSave() || saved()"/></label>
+    </div>
+    <div class="assistant-bubble"><app-icon name="sparkles"/><p>Cole a lista como o cliente enviou. Vou identificar os produtos cadastrados, quantidades, unidades e observações.</p></div>
+    <label class="message-label">Mensagem do pedido<textarea rows="9" [maxlength]="maxMessage" [ngModel]="message()" (ngModelChange)="setMessage($event)" [disabled]="interpreting() || saving() || uncertainSave() || saved()" placeholder="Ex.:&#10;6 kg de pepino&#10;2 cx de tomate longa vida&#10;1,5 kg de cebola roxa&#10;4 alfaces americanas"></textarea></label>
+    <div class="composer-meta"><span class="muted">Envie apenas itens e observações necessárias, sem contatos ou dados pessoais.</span><small>{{message().length}}/{{maxMessage}}</small></div>
+    <button class="button primary full" (click)="interpret()" [disabled]="!establishment() || message().trim().length < 2 || interpreting() || saving() || uncertainSave() || saved()">
+      @if(interpreting()){<span class="spinner"></span> Interpretando…} @else {<app-icon name="sparkles"/> {{draft()?'Reinterpretar mensagem':'Interpretar pedido'}}}
+    </button>
+    <p class="privacy-note"><app-icon name="lock"/> A mensagem é processada pela Groq. Nada é cadastrado sem sua confirmação.</p>
+  </section>
+  <section class="panel review" aria-labelledby="review-heading">
+    <div class="ai-header"><span class="ai-symbol review-symbol"><app-icon name="check"/></span><div><h2 id="review-heading">Revisar pedido</h2><p class="muted">2 · Confira antes de confirmar</p></div></div>
+    @if(interpreting()){<div class="empty-review" role="status"><span class="spinner large"></span><h3>Organizando o pedido</h3><p>Conferindo os produtos e as unidades do catálogo.</p></div>}
+    @else if(draft(); as d){
+      <div class="review-summary"><strong>{{d.items.length}} itens encontrados</strong><span class="muted">{{incomplete()}} com campos pendentes</span></div>
+      @if(stale()){<p class="note" role="alert">A mensagem foi alterada. Reinterprete antes de salvar.</p>}
+      @if(!d.items.length){<p class="note">Nenhum item identificado. Confira o texto ou adicione os produtos manualmente.</p>}
+      @for(w of d.warnings;track $index){<p class="note"><app-icon name="alert"/>{{w}}</p>}
+      <div class="review-rows">
+        @for(row of d.items;track $index;let i=$index){
+          <article class="review-row" [class.pending]="!valid(row)">
+            <div class="row-heading"><span class="row-number">{{i+1}}</span><span class="source">{{row.source}}</span><button class="icon-button" [disabled]="saving() || uncertainSave() || saved()" (click)="remove(i)" [attr.aria-label]="'Remover item '+(i+1)"><app-icon name="close"/></button></div>
+            @if(row.issue){<p class="row-warning"><app-icon name="alert"/>{{row.issue}}</p>}
+            <div class="row-fields">
+              <label class="product-field">Produto<select [ngModel]="row.product_id || ''" (ngModelChange)="update(i,{product_id:$event || null})" [disabled]="saving() || uncertainSave() || saved()"><option value="">Selecione o produto</option>@for(p of products();track p.id){<option [value]="p.id">{{p.name}}</option>}</select></label>
+              <label>Quantidade<input type="number" inputmode="decimal" min="0.001" max="999999" step="0.001" [ngModel]="row.quantity" (ngModelChange)="update(i,{quantity:$event})" [disabled]="saving() || uncertainSave() || saved()"/></label>
+              <label>Unidade<select [ngModel]="row.unit || ''" (ngModelChange)="update(i,{unit:$event || null})" [disabled]="saving() || uncertainSave() || saved()"><option value="">Selecione</option>@for(u of units();track u.id){<option [value]="u.abbreviation">{{u.name}} ({{u.abbreviation}})</option>}</select></label>
+              <label>Preço unit. (R$)<input type="number" inputmode="decimal" min="0" max="9999999" step="0.01" placeholder="Opcional" [ngModel]="row.unit_price" (ngModelChange)="update(i,{unit_price:$event})" [disabled]="saving() || uncertainSave() || saved()"/></label>
+              <label class="notes-field">Observação<input [ngModel]="row.notes" (ngModelChange)="update(i,{notes:$event})" maxlength="1000" placeholder="Opcional" [disabled]="saving() || uncertainSave() || saved()"/></label>
+            </div>
+          </article>
+        }
+      </div>
+      <button class="button secondary" (click)="add()" [disabled]="d.items.length >= maxItems || saving() || uncertainSave() || saved()"><app-icon name="plus"/> Adicionar item</button>
+      <label class="order-notes">Observações gerais<textarea rows="2" maxlength="2000" [ngModel]="d.notes" (ngModelChange)="setNotes($event)" [disabled]="saving() || uncertainSave() || saved()"></textarea></label>
+      <div class="confirmation">
+        <label class="review-check"><input type="checkbox" [ngModel]="reviewed()" (ngModelChange)="reviewed.set($event)" [disabled]="incomplete() > 0 || stale() || saving() || uncertainSave() || saved()"/><span>Conferi todos os itens, quantidades, unidades, observações e a data com a mensagem original.</span></label>
+        <button class="button primary full" (click)="save()" [disabled]="!canSave()"><app-icon name="check"/> {{saving()?'Salvando…':saved()?'Pedido cadastrado':'Confirmar e cadastrar pedido'}}</button>
+        <small class="muted">O pedido confirmado entra na operação como qualquer pedido manual.</small>
+      </div>
+    } @else {
+      <div class="empty-review"><span class="empty-symbol"><app-icon name="box"/></span><h3>Seu pedido aparece aqui</h3><p>Selecione o cliente, cole a mensagem e interprete. Você poderá revisar e corrigir cada item.</p></div>
+    }
+  </section>
+</div>
+}

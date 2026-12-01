@@ -1,5 +1,6 @@
 import { Component, input } from "@angular/core";
 const paths: Record<string, string> = {
+  sparkles: "M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z M19 2v4 M17 4h4",
   grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   shop: "M3 10h18l-2-7H5z M5 10v11h14V10 M9 21v-7h6v7 M3 10c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0",
   box: "m3 7 9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7 4l10 6",
